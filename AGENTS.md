@@ -24,7 +24,7 @@ These need human review even if an agent drafts them:
 
 1. Runtime rules on decision functions (`src/checkable_python/decisions/`).
 2. Boundary schemas (`src/checkable_python/boundaries/`).
-3. CI and hook configuration (`pyproject.toml` `[tool.prek]`, `.github/workflows/`).
+3. CI and hook configuration (`prek.toml`, `.github/workflows/`).
 
 ## Suggested PR shape
 

@@ -21,10 +21,12 @@ Teaching repo, not a product. Prefer existing native libraries (Polars, DuckDB, 
 ```text
 checkable-python/
 ├── README.md
-├── pyproject.toml          # package + uv + ruff + ty + pytest + prek hooks
+├── pyproject.toml          # package + uv + ruff + ty + pytest
+├── prek.toml               # git hooks (ruff, ty, pytest, builtins)
 ├── .python-version
 ├── justfile                # common recipes (macOS / Linux / Windows via just)
 ├── AGENTS.md               # short rules for coding agents
+├── docs/caught-failures.md # how to see each gate fail on purpose
 ├── src/checkable_python/
 │   ├── decisions/          # pure-ish decision logic + runtime rules
 │   │   ├── metrics.py      # KPI helpers

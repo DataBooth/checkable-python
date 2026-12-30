@@ -1,0 +1,49 @@
+# prek 0.4.x reads prek.toml (not [tool.prek] in pyproject - that needs newer prek).
+# Layer A guardrails: run on commit / push so agent diffs fail loudly.
+
+default_language_version = { python = "3.12" }
+
+[[repos]]
+repo = "builtin"
+hooks = [
+    { id = "trailing-whitespace" },
+    { id = "end-of-file-fixer" },
+    { id = "check-toml" },
+    { id = "check-yaml" },
+]
+
+[[repos]]
+repo = "local"
+
+[[repos.hooks]]
+id = "ruff-check"
+name = "ruff check"
+language = "system"
+entry = "uv run ruff check"
+types = ["python"]
+pass_filenames = true
+
+[[repos.hooks]]
+id = "ruff-format"
+name = "ruff format check"
+language = "system"
+entry = "uv run ruff format --check"
+types = ["python"]
+pass_filenames = true
+
+[[repos.hooks]]
+id = "ty-check"
+name = "ty check"
+language = "system"
+entry = "uv run ty check"
+pass_filenames = false
+
+[[repos.hooks]]
+id = "pytest"
+name = "pytest"
+language = "system"
+entry = "uv run pytest -q"
+pass_filenames = false
+# Run on every prek run --all-files and on pre-push; skip default pre-commit
+# if you want faster commits - change stages as you dogfood.
+stages = ["pre-commit", "pre-push", "manual"]
