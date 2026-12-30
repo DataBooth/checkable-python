@@ -1,0 +1,93 @@
+[project]
+name = "checkable-python"
+version = "0.1.0"
+description = "Machine-checkable Python practices for analytics and AI code written with assistants"
+readme = "README.md"
+requires-python = ">=3.12"
+license = "MIT"
+authors = [{ name = "DataBooth" }]
+dependencies = [
+    "icontract>=2.7.0",
+    "pydantic>=2.10.0",
+]
+
+[dependency-groups]
+dev = [
+    "hypothesis>=6.120.0",
+    "pytest>=8.3.0",
+    "ruff>=0.11.0",
+    "ty>=0.0.1",
+]
+
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"
+
+[tool.hatch.build.targets.wheel]
+packages = ["src/checkable_python"]
+
+[tool.ruff]
+line-length = 100
+target-version = "py312"
+src = ["src", "tests"]
+
+[tool.ruff.lint]
+select = ["E", "F", "I", "UP", "B", "SIM"]
+
+[tool.ruff.format]
+quote-style = "double"
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+pythonpath = ["src"]
+
+# ty: keep decision packages strict as tooling matures
+[tool.ty.src]
+include = ["src", "tests"]
+
+# prek hooks (native TOML; also works if you prefer a standalone prek.toml)
+[tool.prek]
+default_language_version = { python = "3.12" }
+
+[[tool.prek.repos]]
+repo = "builtin"
+hooks = [
+    { id = "trailing-whitespace", stage_fixed = true },
+    { id = "end-of-file-fixer", stage_fixed = true },
+    { id = "check-toml" },
+    { id = "check-yaml" },
+]
+
+[[tool.prek.repos]]
+repo = "local"
+
+[[tool.prek.repos.hooks]]
+id = "ruff-check"
+name = "ruff check"
+language = "system"
+entry = "uv run ruff check"
+types = ["python"]
+pass_filenames = true
+
+[[tool.prek.repos.hooks]]
+id = "ruff-format"
+name = "ruff format check"
+language = "system"
+entry = "uv run ruff format --check"
+types = ["python"]
+pass_filenames = true
+
+[[tool.prek.repos.hooks]]
+id = "ty-check"
+name = "ty check"
+language = "system"
+entry = "uv run ty check"
+pass_filenames = false
+
+[[tool.prek.repos.hooks]]
+id = "pytest"
+name = "pytest"
+language = "system"
+entry = "uv run pytest -q"
+pass_filenames = false
+stages = ["manual", "pre-push"]

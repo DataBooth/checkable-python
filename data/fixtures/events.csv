@@ -1,0 +1,4 @@
+event_id,entity_id,occurred_at,converted,score
+e1,u1,2026-01-01T10:00:00,true,0.82
+e2,u2,2026-01-01T11:00:00,false,0.41
+e3,u3,2026-01-01T12:00:00,true,
